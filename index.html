@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GTA Haftalık Araçlar</title>
+    <style>
+        body { background: #111; color: #eee; font-family: sans-serif; text-align: center; padding: 50px; }
+        .kutu { border: 2px solid #333; padding: 20px; display: inline-block; border-radius: 10px; background: #222; }
+    </style>
+</head>
+<body>
+    <h1>GTA Haftalık Araçlar</h1>
+    <div id="sonuc" class="kutu">Yükleniyor...</div>
+
+    <script>
+        const url = "https://script.google.com/macros/s/AKfycbzSWaBlYNbpQ6K-hRiWULEDcZ4wYR11dpK9Sw7revxEClhYG7WJkdMa0t9O04nOzHwF/exec";
+
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('sonuc').innerHTML = 
+                    "<h2>Podium: " + data.podium_vehicle + "</h2>" +
+                    "<p>Detaylar konsolda (F12)</p>";
+                console.log(data);
+            })
+            .catch(err => {
+                document.getElementById('sonuc').innerText = "Hata oluştu, bağlantıyı kontrol et.";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
